@@ -21,11 +21,17 @@ void main() async {
 }
 
 void _handleConnection(WebSocketChannel webSocket) {
-  final shell = Platform.isWindows ? 'cmd.exe' : 'bash';
-
   // Default size, should be updated by client
   // final pty = Pty.start(shell, columns: 80, rows: 24);
-  final pty = PseudoTerminal.start(shell, [])..resize(80, 24);
+  final pty = PseudoTerminal.start(
+    Platform.isWindows ? 'pwsh.exe' : 'bash',
+    [],
+    environment: {
+      'TERM': 'xterm-256color',
+      // Without this, tools like "vi" produce sequences that are not UTF-8 friendly
+      'LANG': 'en_US.UTF-8',
+    },
+  )..resize(80, 24);
 
   // Pipe PTY output to WebSocket
   // pty.output.listen(
@@ -56,7 +62,7 @@ void _handleConnection(WebSocketChannel webSocket) {
           if (data['type'] == 'resize') {
             final cols = data['cols'] as int;
             final rows = data['rows'] as int;
-            pty.resize(rows, cols);
+            pty.resize(cols, rows);
           }
         } catch (e) {
           stderr.writeln('Error decoding control message: $e');

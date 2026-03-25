@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:kterm/xterm.dart';
+import 'package:kterm/kterm.dart';
 
 void main() {
   // BenchmarkWrite().run();

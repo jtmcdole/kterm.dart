@@ -58,6 +58,7 @@ class _HomeState extends State<Home> {
     if (_connected) return;
 
     setState(() {
+      terminal.setKittyMode(true);
       terminal.write('\r\nConnecting to server...\r\n');
     });
 
@@ -71,11 +72,11 @@ class _HomeState extends State<Home> {
       channel.stream.listen(
         (message) {
           if (message is List<int>) {
-            print('got bytes: $message');
+            // print('got bytes: $message');
             // Add raw bytes to the controller for proper UTF-8 decoding
             _inputController.add(message);
           } else {
-            print('got string: $message');
+            // print('got string: $message');
             terminal.write(message);
           }
         },
@@ -113,7 +114,13 @@ class _HomeState extends State<Home> {
       terminal.onResize = (w, h, pw, ph) {
         if (_connected && _channel != null) {
           _channel!.sink.add(
-            jsonEncode({'type': 'resize', 'cols': w, 'rows': h}),
+            jsonEncode({
+              'type': 'resize',
+              'cols': w,
+              'rows': h,
+              'pw': pw,
+              'ph': ph,
+            }),
           );
         }
       };
@@ -145,7 +152,11 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-      body: TerminalView(terminal, autofocus: true),
+      body: TerminalView(
+        terminal,
+        autofocus: true,
+        textStyle: const TerminalStyle(fontFamily: 'Cascadia Mono'),
+      ),
     );
   }
 }
