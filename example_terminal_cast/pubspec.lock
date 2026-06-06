@@ -177,7 +177,7 @@ packages:
       path: ".."
       relative: true
     source: path
-    version: "1.0.8"
+    version: "1.1.11"
   leak_tracker:
     dependency: transitive
     description:
@@ -222,10 +222,10 @@ packages:
     dependency: transitive
     description:
       name: matcher
-      sha256: dc0b7dc7651697ea4ff3e69ef44b0407ea32c487a39fff6a4004fa585e901861
+      sha256: "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
       url: "https://pub.dev"
     source: hosted
-    version: "0.12.19"
+    version: "0.12.20"
   material_color_utilities:
     dependency: transitive
     description:
@@ -238,10 +238,10 @@ packages:
     dependency: transitive
     description:
       name: meta
-      sha256: "23f08335362185a5ea2ad3a4e597f1375e78bce8a040df5c600c8d3552ef2394"
+      sha256: c82594181e3312f3d0695fc95aaaf7758d75b8d4ae2bbecf223b9fd5109a059d
       url: "https://pub.dev"
     source: hosted
-    version: "1.17.0"
+    version: "1.18.3"
   native_toolchain_c:
     dependency: transitive
     description:
@@ -250,6 +250,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.17.6"
+  overlay_support:
+    dependency: transitive
+    description:
+      name: overlay_support
+      sha256: fc39389bfd94e6985e1e13b2a88a125fc4027608485d2d4e2847afe1b2bb339c
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.1.0"
   path:
     dependency: "direct main"
     description:
@@ -266,13 +274,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.2"
-  pty:
+  pty2:
     dependency: "direct main"
     description:
-      path: "../../pty_dart/master"
-      relative: true
-    source: path
-    version: "0.3.0"
+      name: pty2
+      sha256: cdf1e05a25cdf92f7aa3aa20c8293ae9f7d83ab659d6e751420f252adbbf76e3
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.4.0"
   pub_semver:
     dependency: transitive
     description:
@@ -354,10 +363,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "8161c84903fd860b26bfdefb7963b3f0b68fee7adea0f59ef805ecca346f0c7a"
+      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.10"
+    version: "0.7.12"
   typed_data:
     dependency: transitive
     description:
@@ -370,10 +379,10 @@ packages:
     dependency: transitive
     description:
       name: vector_math
-      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
+      sha256: "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188"
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.0"
+    version: "2.4.0"
   vm_service:
     dependency: transitive
     description:
@@ -430,14 +439,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.3"
-  zmodem:
+  zmodem_lbp:
     dependency: transitive
     description:
-      name: zmodem
-      sha256: "3b7e5b29f3a7d8aee472029b05165a68438eff2f3f7766edf13daba1e297adbf"
+      name: zmodem_lbp
+      sha256: fb5a1c93d448cd0896ec431a42b7ecdaa83df38578202ecf5fd0a1a466a9060d
       url: "https://pub.dev"
     source: hosted
-    version: "0.0.6"
+    version: "0.0.10"
 sdks:
   dart: ">=3.11.3 <4.0.0"
   flutter: ">=3.19.0"

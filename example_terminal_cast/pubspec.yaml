@@ -12,8 +12,7 @@ dependencies:
   kterm:
     path: ..
   path: 1.9.1
-  pty:
-    path: ../../pty_dart/master
+  pty2: ^0.4.0
   shelf: 1.4.1
   shelf_web_socket: 2.0.0
   web_socket_channel: 3.0.3
